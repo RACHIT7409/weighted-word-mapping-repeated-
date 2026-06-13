@@ -1,0 +1,20 @@
+class Solution {
+public:
+    string mapWordWeights(vector<string>& words, vector<int>& weights) {
+                 string s;
+                 int n=words.size();
+
+                 for(auto word:words){
+                    int sum=0;
+                    char ch;
+                          for(auto it:word){
+                            int y=it-'a';
+                            sum=sum+weights[y];  
+                          }
+                        int x= sum%26;
+                        ch=97+26-x-1;
+                        s.push_back(ch);
+                 }
+return s;
+    }
+};
